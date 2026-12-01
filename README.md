@@ -1,6 +1,13 @@
 # WorkoutHub
 
-A workout tracker in the spirit of Hevy and Strong, with a social layer, a coaching platform and AI-assisted training insights.
+**The workout tracker where your coach is in every set.**
+
+WorkoutHub speeds up the coach's work and makes every workout easier and smarter for the athlete.
+
+- **Coaches** set a program's rules once. The app turns them into a live target for each set, flags missed reps
+  and stalled lifts as they happen, and AI drafts client summaries and program changes for one-tap approval.
+- **Athletes** get a clear target for every set and AI insights into their progress, plateaus and muscle balance,
+  all logged offline-first and shareable with friends.
 
 ## Repository layout
 
