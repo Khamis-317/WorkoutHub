@@ -1,36 +1,44 @@
-# --- IDE Specific ---
+# --- IDE ---
 .idea/
 *.iml
 .vscode/
 .settings/
 .classpath
 .project
+.factorypath
 
-# --- Build Artifacts ---
+# --- Build output ---
 target/
 build/
 out/
+dist/
 *.class
 *.jar
 *.war
+!**/.mvn/wrapper/maven-wrapper.jar
 
-# --- OS System Junk ---
+# --- JavaScript (mobile / web / coach apps) ---
+node_modules/
+.turbo/
+.expo/
+*.tsbuildinfo
+
+# --- OS junk ---
 .DS_Store
 Thumbs.db
 
 # --- Secrets ---
 .env
+.env.*
+!.env.example
 *.key
 secrets.properties
 
-# --- Logs & Crash Reports ---
+# --- Logs & crash reports ---
 *.log
 hs_err_pid*
 
-# --- OTHER ---
+# --- Local, not shared ---
 db-starter-script.sql
 AGENTS.md
-
-
-
 .current_feature.txt

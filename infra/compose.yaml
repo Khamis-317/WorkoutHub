@@ -1,0 +1,51 @@
+# Local development infrastructure for WorkoutHub.
+#
+#   make infra-up      # start everything in the background
+#   make infra-down    # stop (data is kept in named volumes)
+#   make infra-reset   # stop and wipe all data
+#
+# Host ports are chosen to avoid clashing with services you may already run
+# natively (e.g. a system PostgreSQL on 5432).
+name: workouthub
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: workouthub
+      POSTGRES_USER: workouthub
+      POSTGRES_PASSWORD: workouthub
+    ports:
+      - "5433:5432"
+    volumes:
+      # PostgreSQL 18+ images keep data under /var/lib/postgresql/<major>/
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workouthub -d workouthub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Caching and rate limiting (used from Phase 4 onwards).
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Catches every email the backend sends; browse them at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # web UI
+
+volumes:
+  postgres-data:
+  redis-data:
