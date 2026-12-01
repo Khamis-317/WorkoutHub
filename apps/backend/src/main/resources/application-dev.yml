@@ -1,0 +1,26 @@
+# Local development. Start the infrastructure first: `make infra-up` (from the repo root).
+# Anything here can be overridden by apps/backend/.env (see .env.example).
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/workouthub}
+    username: ${DB_USERNAME:workouthub}
+    password: ${DB_PASSWORD:workouthub}
+
+workouthub:
+  security:
+    jwt:
+      # Dev-only key. Production must set WORKOUTHUB_SECURITY_JWT_SECRET.
+      secret: ${JWT_SECRET:ZGV2LW9ubHktc2VjcmV0LWNoYW5nZS1tZS1pbi1wcm9kdWN0aW9uLTEyMzQ1Ng==}
+      access-token-ttl: 12h # long-lived tokens are convenient while clicking around Swagger
+  cors:
+    allowed-origins:
+      - http://localhost:5173 # web app (Vite)
+      - http://localhost:5174 # coach app (Vite)
+  dev-data:
+    enabled: true
+
+logging:
+  level:
+    com.workouthub: debug

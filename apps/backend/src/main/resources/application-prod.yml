@@ -1,0 +1,13 @@
+# Production. Every value without a default MUST be provided via environment variables,
+# e.g. SPRING_DATASOURCE_URL, WORKOUTHUB_SECURITY_JWT_SECRET, WORKOUTHUB_CORS_ALLOWED_ORIGINS.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

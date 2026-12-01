@@ -1,0 +1,67 @@
+# Settings shared by every environment. Profile files override them:
+#   application-dev.yml   local development (default when no profile is set)
+#   application-prod.yml  production: every secret comes from environment variables
+spring:
+  application:
+    name: workouthub
+  profiles:
+    default: dev
+  threads:
+    virtual:
+      enabled: true # Java 21+ virtual threads: cheap blocking I/O per request
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+  jpa:
+    open-in-view: false # no lazy loading from controllers; services return DTOs
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate only checks entities match it
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+  flyway:
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true
+    display-request-duration: true
+    try-it-out-enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    doc-expansion: list
+    filter: true
+  default-produces-media-type: application/json
+
+workouthub:
+  security:
+    jwt:
+      issuer: workouthub
+      access-token-ttl: 15m
+  cors:
+    allowed-origins: []
