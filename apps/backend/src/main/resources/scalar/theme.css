@@ -1,0 +1,125 @@
+/*
+ * WorkoutHub theme for the Scalar API explorer (/scalar). Loaded by ScalarThemeConfig.
+ * Goals: calm slate palette with a single blue accent, solid 1px borders, and schema
+ * rows that show only "name + type" until you hover them.
+ */
+
+/* ---------- Shape ---------- */
+:root, .light-mode, .dark-mode {
+  --scalar-border-width: 1px;
+  --scalar-radius: 6px;
+  --scalar-radius-lg: 8px;
+  --scalar-radius-xl: 10px;
+}
+
+/* ---------- Palette ---------- */
+.light-mode {
+  --scalar-background-1: #ffffff;
+  --scalar-background-2: #f6f8fa;
+  --scalar-background-3: #eceff3;
+  --scalar-border-color: #d3d9e1;
+  --scalar-sidebar-border-color: #d3d9e1;
+  --scalar-color-1: #111827;
+  --scalar-color-2: #3b4452;
+  --scalar-color-3: #6b7482;
+  --scalar-color-accent: #2563eb;
+  --scalar-color-green: #15803d;
+  --scalar-color-blue: #2563eb;
+  --scalar-color-orange: #b45309;
+  --scalar-color-yellow: #a16207;
+  --scalar-color-red: #c03535;
+  --scalar-color-purple: #6d4ed6;
+}
+
+.dark-mode {
+  --scalar-background-1: #0f1318;
+  --scalar-background-2: #161b22;
+  --scalar-background-3: #1e252e;
+  --scalar-border-color: #303844;
+  --scalar-sidebar-border-color: #303844;
+  --scalar-color-1: #e6eaef;
+  --scalar-color-2: #b3bcc8;
+  --scalar-color-3: #8a94a3;
+  --scalar-color-accent: #7aa7ff;
+  --scalar-color-green: #6fcf97;
+  --scalar-color-blue: #7aa7ff;
+  --scalar-color-orange: #e8b06a;
+  --scalar-color-yellow: #e3c86b;
+  --scalar-color-red: #f08a8a;
+  --scalar-color-purple: #b59cf0;
+}
+
+/* ---------- Clutter we never need ---------- */
+.scalar-reference-intro-clients,
+.scalar-reference-intro-server,
+.introduction-section .badge,
+/* OAuth fields the dev demo login doesn't use: token URL, client id/secret, credentials location, scopes */
+.scalar-data-table tr:has([data-placeholder="https://galaxy.scalar.com/token"]),
+.scalar-data-table tr:has([data-placeholder="12345"]),
+.scalar-data-table tr:has(input[placeholder="XYZ123"]),
+.scalar-data-table tr:has([id^="headlessui-disclosure-button"]),
+.scalar-data-table tr:has(+ tr [id^="headlessui-disclosure-button"]) {
+  display: none !important;
+}
+
+/* ---------- Schema rows: name + type, details on hover ---------- */
+li.property .property-name {
+  font-weight: 600;
+  color: var(--scalar-color-1);
+}
+
+/* Constraints (max length, format, pattern...) and examples stay hidden... */
+li.property > .property-heading > .property-detail:not(:has(.property-type-signature)),
+li.property > .property-heading > .property-example,
+li.property > .property-heading > .property-pattern {
+  display: none;
+}
+
+/* ...until you hover or focus the row. */
+li.property:hover > .property-heading > .property-detail,
+li.property:focus-within > .property-heading > .property-detail,
+li.property:hover > .property-heading > .property-example,
+li.property:focus-within > .property-heading > .property-example,
+li.property:hover > .property-heading > .property-pattern,
+li.property:focus-within > .property-heading > .property-pattern {
+  display: flex;
+}
+
+li.property {
+  border-radius: var(--scalar-radius);
+  transition: background-color 120ms ease;
+}
+
+li.property:hover {
+  background: var(--scalar-background-2);
+}
+
+li.property .property-detail,
+li.property .property-type-signature {
+  color: var(--scalar-color-3);
+}
+
+/* "required": a small accent dot + muted label instead of an orange pill */
+.property-required,
+.request-body-required {
+  color: var(--scalar-color-3) !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-weight: 500;
+}
+
+.property-required {
+  margin-left: 10px;
+}
+
+.property-required::before,
+.request-body-required::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--scalar-color-accent);
+  vertical-align: middle;
+}
