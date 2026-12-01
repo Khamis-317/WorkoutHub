@@ -25,7 +25,7 @@ class DevOpenApiConfig {
         return openApi -> {
             openApi.getComponents().addSecuritySchemes(DEMO_LOGIN_SCHEME, new SecurityScheme()
                     .type(SecurityScheme.Type.OAUTH2)
-                    .description("Dev login: demo, newbie or veteran / " + DemoAthletes.PASSWORD)
+                    .description("demo, newbie or veteran / " + DemoAthletes.PASSWORD)
                     .flows(new OAuthFlows().password(new OAuthFlow()
                             .tokenUrl("/api/dev/token")
                             .scopes(new Scopes()))));

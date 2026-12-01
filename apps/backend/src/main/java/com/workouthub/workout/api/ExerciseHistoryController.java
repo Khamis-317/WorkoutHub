@@ -19,18 +19,16 @@ import java.time.OffsetDateTime;
 @RestController
 @RequestMapping("/api/v1/exercise-history")
 @RequiredArgsConstructor
-@Tag(name = "Workouts", description = "Upload logged workouts and sync exercise history.")
+@Tag(name = "Workouts", description = "Log workouts and sync history")
 class ExerciseHistoryController {
 
     private final ExerciseHistoryService historyService;
 
     @GetMapping
-    @Operation(summary = "Get exercise history for pre-filling sets",
-            description = "Without 'since': full history (fresh install). With 'since': only exercises "
-                    + "that received new workouts since that time (delta sync).")
+    @Operation(summary = "Get exercise history", description = "Leave since empty for everything, or pass it for changes only")
     ExerciseHistoryResponse getHistory(
             @AuthenticationPrincipal AuthenticatedUser user,
-            @Parameter(description = "The syncedAt of your previous response.", example = "2026-11-30T18:30:00Z")
+            @Parameter(description = "synced_at from your last call", example = "2026-11-30T18:30:00Z")
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) @Nullable OffsetDateTime since
     ) {
         return historyService.getHistory(user.id(), since);

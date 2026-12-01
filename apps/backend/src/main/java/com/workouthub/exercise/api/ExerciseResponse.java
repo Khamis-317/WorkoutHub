@@ -13,7 +13,7 @@ public record ExerciseResponse(
         Equipment equipment,
         ExerciseType exerciseType,
         String instructions,
-        @Schema(description = "Ids of the muscles this exercise mainly targets.") List<Integer> primaryMuscleIds,
-        @Schema(description = "Ids of the muscles that assist.") List<Integer> secondaryMuscleIds
+        List<Integer> primaryMuscleIds,
+        List<Integer> secondaryMuscleIds
 ) {
 }

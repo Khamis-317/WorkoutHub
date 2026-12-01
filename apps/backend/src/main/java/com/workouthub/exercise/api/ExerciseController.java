@@ -11,14 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/exercises")
 @RequiredArgsConstructor
-@Tag(name = "Exercises", description = "The exercise and muscle catalog.")
+@Tag(name = "Exercises", description = "Exercise and muscle catalog")
 class ExerciseController {
 
     private final ExerciseCatalogService catalogService;
 
     @GetMapping
-    @Operation(summary = "Get the full exercise catalog",
-            description = "All muscles and exercises with their muscle targets. Cache it on the client.")
+    @Operation(summary = "Get the catalog", description = "All exercises and muscles. Fetch once and cache")
     ExerciseCatalogResponse getCatalog() {
         return catalogService.getCatalog();
     }

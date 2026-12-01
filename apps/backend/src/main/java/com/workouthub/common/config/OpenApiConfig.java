@@ -27,12 +27,12 @@ class OpenApiConfig {
                 .info(new Info()
                         .title("WorkoutHub API")
                         .version("v1")
-                        .description("Workout tracking, social and coaching API. Errors are RFC 9457 Problem Details with a stable `code`."))
+                        .description("Workout tracking, social and coaching API."))
                 .components(new Components().addSecuritySchemes(BEARER_SCHEME, new SecurityScheme()
                         .type(SecurityScheme.Type.HTTP)
                         .scheme("bearer")
                         .bearerFormat("JWT")
-                        .description("Paste an access_token from /api/v1/auth/login.")))
+                        .description("Token from Log in")))
                 .addSecurityItem(new SecurityRequirement().addList(BEARER_SCHEME));
     }
 

@@ -161,11 +161,17 @@ li.property:not(:has(> .property-heading > .property-required)) > .property-head
   background: var(--scalar-background-3);
 }
 
-/* Constraints, patterns and examples: hidden until the row is hovered or focused */
+/* Descriptions, constraints, patterns and examples: hidden until the row is hovered or focused */
 li.property > .property-heading > .property-detail:not(:has(.property-type-signature)),
 li.property > .property-heading > .property-example,
-li.property > .property-heading > .property-pattern {
+li.property > .property-heading > .property-pattern,
+li.property > .property-description {
   display: none;
+}
+
+li.property:hover > .property-description,
+li.property:focus-within > .property-description {
+  display: block;
 }
 
 li.property:hover > .property-heading > .property-detail,

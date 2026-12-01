@@ -6,9 +6,8 @@ import java.time.OffsetDateTime;
 import java.util.List;
 
 public record ExerciseHistoryResponse(
-        @Schema(description = "Server time of this sync. Send it back as 'since' next time to get only what changed.")
+        @Schema(description = "Send back as since next time")
         OffsetDateTime syncedAt,
-        @Schema(description = "Most recently performed first.")
         List<ExerciseHistory> exercises
 ) {
 }

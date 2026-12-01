@@ -18,20 +18,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/workouts")
 @RequiredArgsConstructor
-@Tag(name = "Workouts", description = "Upload logged workouts and sync exercise history.")
+@Tag(name = "Workouts", description = "Log workouts and sync history")
 class WorkoutController {
 
     private final WorkoutUploadService uploadService;
 
     @PostMapping
-    @Operation(summary = "Upload a completed workout",
-            description = "Idempotent: sending the same workout id again stores nothing and returns 200 "
-                    + "with the same body. Safe to retry.")
+    @Operation(summary = "Upload a workout", description = "Safe to retry: a repeat returns 200 and changes nothing")
     @ApiResponse(responseCode = "201", description = "Workout stored")
-    @ApiResponse(responseCode = "200", description = "Workout was already stored (retry)")
+    @ApiResponse(responseCode = "200", description = "Already stored")
     @ApiResponse(responseCode = "400", description = "Invalid fields")
-    @ApiResponse(responseCode = "409", description = "Workout id belongs to another user")
-    @ApiResponse(responseCode = "422", description = "Unknown exercise, duplicate positions/ids, or a future date")
+    @ApiResponse(responseCode = "409", description = "Id used by another user")
+    @ApiResponse(responseCode = "422", description = "Unknown exercise, repeated position or future date")
     ResponseEntity<WorkoutUploadResponse> upload(
             @AuthenticationPrincipal AuthenticatedUser user,
             @Valid @RequestBody WorkoutUploadRequest request

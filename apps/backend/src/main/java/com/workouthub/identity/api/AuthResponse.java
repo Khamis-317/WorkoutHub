@@ -9,11 +9,11 @@ import java.util.UUID;
  * {@code expires_in}) so generic HTTP tools, including Swagger UI, understand it.
  */
 public record AuthResponse(
-        @Schema(description = "Send as 'Authorization: Bearer <access_token>'.")
+        @Schema(description = "Use as a Bearer token")
         String accessToken,
         @Schema(example = "Bearer")
         String tokenType,
-        @Schema(description = "Seconds until the access token expires.", example = "900")
+        @Schema(description = "Seconds", example = "900")
         long expiresIn,
         UUID userId,
         String username

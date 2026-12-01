@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record LoginRequest(
-        @Schema(description = "Username or email, case-insensitive.", example = "demo")
+        @Schema(description = "Username or email", example = "demo")
         @NotBlank
         @Size(max = 320)
         String loginIdentifier,

@@ -24,7 +24,6 @@ public record ExerciseHistory(
         OffsetDateTime lastPerformedAt,
         @Schema(example = "4") int maxPosition,
         List<SetSnapshot> historyMap,
-        @Schema(description = "Null in upload responses: the uploading device already has it.")
         @Nullable List<SetSnapshot> lastWorkoutLayout
 ) {
 }

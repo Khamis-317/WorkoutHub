@@ -18,15 +18,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 @SecurityRequirements // public endpoints: no lock icon in Swagger UI
-@Tag(name = "Auth", description = "Create an account and obtain access tokens.")
+@Tag(name = "Auth", description = "Sign up and log in")
 class AuthController {
 
     private final AuthService authService;
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Register a new account",
-            description = "Creates the account and its profile, and returns an access token right away.")
+    @Operation(summary = "Register", description = "Creates the account and logs you in")
     @ApiResponse(responseCode = "201", description = "Account created")
     @ApiResponse(responseCode = "400", description = "Invalid fields")
     @ApiResponse(responseCode = "409", description = "Username, email or id already taken")
@@ -35,7 +34,7 @@ class AuthController {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Log in with username or email")
+    @Operation(summary = "Log in", description = "With username or email")
     @ApiResponse(responseCode = "200", description = "Logged in")
     @ApiResponse(responseCode = "401", description = "Wrong identifier or password")
     AuthResponse login(@Valid @RequestBody LoginRequest request) {
