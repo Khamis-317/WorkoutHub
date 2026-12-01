@@ -1,0 +1,5 @@
+# Integration tests. The datasource comes from Testcontainers (@ServiceConnection).
+workouthub:
+  security:
+    jwt:
+      secret: dGVzdC1vbmx5LXNlY3JldC1rZXktZm9yLWludGVncmF0aW9uLXRlc3RzLTAwMDA=
