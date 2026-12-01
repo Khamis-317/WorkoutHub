@@ -68,6 +68,27 @@ scalar:
   telemetry: false
   show-operation-id: false
   show-developer-tools: never
+  # Keep the page focused on endpoints: no schema catalogue, download button, client-library picker or server box.
+  hide-models: true
+  hide-client-button: true
+  document-download-type: none
+  # Hide intro clutter, and the OAuth fields our demo login never uses (token URL, client id/secret, scopes).
+  custom-css: >-
+    .scalar-reference-intro-clients, .scalar-reference-intro-server, .introduction-section .badge,
+    .scalar-data-table tr:has([data-placeholder="https://galaxy.scalar.com/token"]),
+    .scalar-data-table tr:has([data-placeholder="12345"]),
+    .scalar-data-table tr:has(input[placeholder="XYZ123"]),
+    .scalar-data-table tr:has([id^="headlessui-disclosure-button"]),
+    .scalar-data-table tr:has(+ tr [id^="headlessui-disclosure-button"])
+    { display: none !important; }
+    /* Higher-contrast theme: solid 1px borders (Scalar defaults to blurry 0.5px), stronger text. */
+    :root, .light-mode, .dark-mode { --scalar-border-width: 1px; --scalar-radius: 4px; --scalar-radius-lg: 6px; --scalar-radius-xl: 8px; }
+    .light-mode { --scalar-background-1: #ffffff; --scalar-background-2: #f1f3f6; --scalar-background-3: #e3e7ec;
+    --scalar-border-color: #aeb6c2; --scalar-sidebar-border-color: #aeb6c2;
+    --scalar-color-1: #0d1117; --scalar-color-2: #2f3742; --scalar-color-3: #4d5765; }
+    .dark-mode { --scalar-background-1: #0b0d10; --scalar-background-2: #161a20; --scalar-background-3: #222831;
+    --scalar-border-color: #4a5260; --scalar-sidebar-border-color: #4a5260;
+    --scalar-color-1: #f3f5f8; --scalar-color-2: #ccd3dc; --scalar-color-3: #a3adbb; }
   tag-sorter: alpha
   operation-sorter: method
   agent:

@@ -27,11 +27,7 @@ class OpenApiConfig {
                 .info(new Info()
                         .title("WorkoutHub API")
                         .version("v1")
-                        .description("""
-                                Backend for the WorkoutHub mobile app, web app and coach dashboard.
-
-                                **Try it (dev):** authenticate with the *demoLogin* scheme (`demo` / `Password123!`), \
-                                then send any request. Errors use RFC 9457 Problem Details with a stable `code`."""))
+                        .description("Workout tracking, social and coaching API. Errors are RFC 9457 Problem Details with a stable `code`."))
                 .components(new Components().addSecuritySchemes(BEARER_SCHEME, new SecurityScheme()
                         .type(SecurityScheme.Type.HTTP)
                         .scheme("bearer")
