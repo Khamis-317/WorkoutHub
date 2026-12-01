@@ -37,11 +37,12 @@ On first start the database is migrated and filled with demo data (23 athletes, 
 
 | What | Where |
 |------|-------|
-| API explorer (Swagger UI) | http://localhost:8080/swagger-ui.html |
+| API explorer (Scalar) | http://localhost:8080 (redirects to `/scalar`) |
+| API explorer fallback (Swagger UI) | http://localhost:8080/swagger-ui.html |
 | Health check | http://localhost:8080/actuator/health |
 | Emails sent by the backend | http://localhost:8025 |
 
-**Trying the API:** open Swagger UI → *Authorize* → under **demoLogin** enter `demo` / `Password123!` → *Authorize*.
-Every *Try it out* call is now authenticated. Other demo accounts: `newbie` (4 weeks, beginner) and `veteran` (1 year, advanced).
+**Trying the API:** open http://localhost:8080. The demo login is pre-filled: click *Authorize*, then *Test Request*
+on any endpoint. (In Swagger UI: *Authorize* → **demoLogin** → `demo` / `Password123!`.) Other demo accounts: `newbie` (4 weeks, beginner) and `veteran` (1 year, advanced).
 
 Run `make` to see every command (tests, database reset, psql shell...).

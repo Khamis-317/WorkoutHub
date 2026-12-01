@@ -1,6 +1,6 @@
 # WorkoutHub backend
 
-Spring Boot 4 · Java 25 · PostgreSQL 18 · Flyway · Spring Security (JWT) · springdoc · Testcontainers
+Spring Boot 4 · Java 25 · PostgreSQL 18 · Flyway · Spring Security (JWT) · springdoc + Scalar · Testcontainers
 
 ## Run
 
@@ -10,7 +10,8 @@ make infra-up                 # from the repo root
 ```
 
 The `dev` profile is active by default. It points at the Docker Compose database, uses a dev-only JWT key and
-seeds demo data into an empty database. Override anything with an `apps/backend/.env` file (see `.env.example`).
+seeds demo data into an empty database. API explorer: http://localhost:8080/scalar (Swagger UI fallback at
+`/swagger-ui.html`). Override anything with an `apps/backend/.env` file (see `.env.example`).
 
 ## Test
 

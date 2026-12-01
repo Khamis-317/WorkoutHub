@@ -58,6 +58,23 @@ springdoc:
     filter: true
   default-produces-media-type: application/json
 
+# Scalar: the main API explorer at /scalar. Swagger UI (/swagger-ui.html) stays as a fallback.
+scalar:
+  path: /scalar
+  page-title: WorkoutHub API
+  layout: modern
+  dark-mode: true
+  persist-auth: true
+  telemetry: false
+  show-operation-id: false
+  show-developer-tools: never
+  tag-sorter: alpha
+  operation-sorter: method
+  agent:
+    disabled: true # no "Ask AI" (sends the spec to Scalar's cloud)
+  mcp:
+    disabled: true
+
 workouthub:
   security:
     jwt:

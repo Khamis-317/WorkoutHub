@@ -8,6 +8,17 @@ spring:
     username: ${DB_USERNAME:workouthub}
     password: ${DB_PASSWORD:workouthub}
 
+# Scalar: pre-select the demo login with the demo account filled in, so one click authenticates.
+scalar:
+  authentication:
+    preferred-security-scheme: demoLogin
+    oauth2:
+      demoLogin:
+        flows:
+          password:
+            username: demo
+            password: Password123!
+
 workouthub:
   security:
     jwt:

@@ -32,9 +32,11 @@ class SecurityConfig {
     private static final String[] PUBLIC_PATHS = {
             "/api/v1/auth/**",
             "/api/dev/**",            // only exists when the dev profile is active
+            "/",                      // dev: redirects to the API explorer
             "/v3/api-docs/**",
             "/swagger-ui/**",
             "/swagger-ui.html",
+            "/scalar/**",
             "/actuator/health/**",
             "/actuator/info",
             "/error",
