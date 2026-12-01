@@ -1,55 +1,89 @@
 /*
- * WorkoutHub theme for the Scalar API explorer (/scalar). Loaded by ScalarThemeConfig.
- * Goals: calm slate palette with a single blue accent, solid 1px borders, and schema
- * rows that show only "name + type" until you hover them.
+ * WorkoutHub theme for the Scalar API explorer (/scalar). Applied by ScalarThemeConfig.
+ *
+ * Direction: quiet neutral surfaces, one indigo accent, sans-serif field names, and schema rows that
+ * show only "name + type" (plus an "optional" tag where relevant). Constraints, patterns and examples
+ * appear when you hover or focus a row.
  */
 
-/* ---------- Shape ---------- */
+/* ---------- Shape & type ---------- */
 :root, .light-mode, .dark-mode {
   --scalar-border-width: 1px;
-  --scalar-radius: 6px;
-  --scalar-radius-lg: 8px;
-  --scalar-radius-xl: 10px;
+  --scalar-radius: 8px;
+  --scalar-radius-lg: 12px;
+  --scalar-radius-xl: 14px;
+  --scalar-sidebar-font-weight: 450;
+  --scalar-sidebar-font-weight-active: 600;
 }
 
-/* ---------- Palette ---------- */
-.light-mode {
+/* ---------- Light palette ---------- */
+/* ".light-mode .dark-mode": Scalar forces the request card dark; keep it light in light mode. */
+.light-mode, .light-mode .dark-mode {
   --scalar-background-1: #ffffff;
-  --scalar-background-2: #f6f8fa;
-  --scalar-background-3: #eceff3;
-  --scalar-border-color: #d3d9e1;
-  --scalar-sidebar-border-color: #d3d9e1;
-  --scalar-color-1: #111827;
-  --scalar-color-2: #3b4452;
-  --scalar-color-3: #6b7482;
-  --scalar-color-accent: #2563eb;
+  --scalar-background-2: #f6f7f9;
+  --scalar-background-3: #eceef2;
+  --scalar-background-accent: #eef0ff;
+  --scalar-border-color: #d9dde4;
+  --scalar-color-1: #151922;
+  --scalar-color-2: #4a5261;
+  --scalar-color-3: #7c8595;
+  --scalar-color-accent: #4f46e5;
   --scalar-color-green: #15803d;
   --scalar-color-blue: #2563eb;
-  --scalar-color-orange: #b45309;
+  --scalar-color-orange: #c2410c;
   --scalar-color-yellow: #a16207;
-  --scalar-color-red: #c03535;
-  --scalar-color-purple: #6d4ed6;
+  --scalar-color-red: #dc2626;
+  --scalar-color-purple: #7c3aed;
+  --scalar-sidebar-background-1: #f6f7f9;
+  --scalar-sidebar-color-1: #151922;
+  --scalar-sidebar-color-2: #4a5261;
+  --scalar-sidebar-border-color: #d9dde4;
+  --scalar-sidebar-item-hover-background: #eceef2;
+  --scalar-sidebar-item-hover-color: #151922;
+  --scalar-sidebar-item-active-background: #e7e8fd;
+  --scalar-sidebar-color-active: #3730a3;
+  --scalar-sidebar-indent-border: #d9dde4;
+  --scalar-sidebar-indent-border-hover: #b9bfca;
+  --scalar-sidebar-indent-border-active: #4f46e5;
+  --scalar-sidebar-search-background: #ffffff;
+  --scalar-sidebar-search-border-color: #d9dde4;
+  --scalar-sidebar-search-color: #7c8595;
 }
 
+/* ---------- Dark palette ---------- */
 .dark-mode {
-  --scalar-background-1: #0f1318;
-  --scalar-background-2: #161b22;
-  --scalar-background-3: #1e252e;
-  --scalar-border-color: #303844;
-  --scalar-sidebar-border-color: #303844;
-  --scalar-color-1: #e6eaef;
-  --scalar-color-2: #b3bcc8;
-  --scalar-color-3: #8a94a3;
-  --scalar-color-accent: #7aa7ff;
-  --scalar-color-green: #6fcf97;
-  --scalar-color-blue: #7aa7ff;
-  --scalar-color-orange: #e8b06a;
-  --scalar-color-yellow: #e3c86b;
-  --scalar-color-red: #f08a8a;
-  --scalar-color-purple: #b59cf0;
+  --scalar-background-1: #0f1115;
+  --scalar-background-2: #16191f;
+  --scalar-background-3: #1e222a;
+  --scalar-background-accent: #1d1f3b;
+  --scalar-border-color: #2b303a;
+  --scalar-color-1: #eceef2;
+  --scalar-color-2: #b2b8c3;
+  --scalar-color-3: #818998;
+  --scalar-color-accent: #8b93ff;
+  --scalar-color-green: #5fd39a;
+  --scalar-color-blue: #7aa2ff;
+  --scalar-color-orange: #f0a868;
+  --scalar-color-yellow: #e5c76b;
+  --scalar-color-red: #f28b8b;
+  --scalar-color-purple: #b69cff;
+  --scalar-sidebar-background-1: #0b0d10;
+  --scalar-sidebar-color-1: #eceef2;
+  --scalar-sidebar-color-2: #a3aab6;
+  --scalar-sidebar-border-color: #22262e;
+  --scalar-sidebar-item-hover-background: #171a20;
+  --scalar-sidebar-item-hover-color: #eceef2;
+  --scalar-sidebar-item-active-background: #1d1f3b;
+  --scalar-sidebar-color-active: #c7cbff;
+  --scalar-sidebar-indent-border: #2b303a;
+  --scalar-sidebar-indent-border-hover: #3b414d;
+  --scalar-sidebar-indent-border-active: #8b93ff;
+  --scalar-sidebar-search-background: #16191f;
+  --scalar-sidebar-search-border-color: #2b303a;
+  --scalar-sidebar-search-color: #818998;
 }
 
-/* ---------- Clutter we never need ---------- */
+/* ---------- Things we never need ---------- */
 .scalar-reference-intro-clients,
 .scalar-reference-intro-server,
 .introduction-section .badge,
@@ -58,35 +92,32 @@
 .scalar-data-table tr:has([data-placeholder="12345"]),
 .scalar-data-table tr:has(input[placeholder="XYZ123"]),
 .scalar-data-table tr:has([id^="headlessui-disclosure-button"]),
-.scalar-data-table tr:has(+ tr [id^="headlessui-disclosure-button"]) {
+.scalar-data-table tr:has(+ tr [id^="headlessui-disclosure-button"]),
+/* Most fields are required, so we mark the optional ones instead (below) */
+.property-required,
+.request-body-required {
   display: none !important;
 }
 
-/* ---------- Schema rows: name + type, details on hover ---------- */
-li.property .property-name {
-  font-weight: 600;
-  color: var(--scalar-color-1);
+/* ---------- Headings & cards ---------- */
+.section-header-label {
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
 
-/* Constraints (max length, format, pattern...) and examples stay hidden... */
-li.property > .property-heading > .property-detail:not(:has(.property-type-signature)),
-li.property > .property-heading > .property-example,
-li.property > .property-heading > .property-pattern {
-  display: none;
+.scalar-card {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 
-/* ...until you hover or focus the row. */
-li.property:hover > .property-heading > .property-detail,
-li.property:focus-within > .property-heading > .property-detail,
-li.property:hover > .property-heading > .property-example,
-li.property:focus-within > .property-heading > .property-example,
-li.property:hover > .property-heading > .property-pattern,
-li.property:focus-within > .property-heading > .property-pattern {
-  display: flex;
+.dark-mode .scalar-card {
+  box-shadow: none;
 }
 
+/* ---------- Schema rows ---------- */
 li.property {
   border-radius: var(--scalar-radius);
+  padding-inline: 8px !important;
+  margin-inline: -8px;
   transition: background-color 120ms ease;
 }
 
@@ -94,32 +125,54 @@ li.property:hover {
   background: var(--scalar-background-2);
 }
 
-li.property .property-detail,
-li.property .property-type-signature {
+li.property > .property-heading > .property-name {
+  display: inline-flex;
+  align-items: center;
+}
+
+li.property .property-name,
+li.property .property-name * {
+  font-family: var(--scalar-font) !important;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--scalar-color-1);
+}
+
+li.property .property-type-signature,
+li.property .property-detail {
   color: var(--scalar-color-3);
+  font-size: 12.5px;
 }
 
-/* "required": a small accent dot + muted label instead of an orange pill */
-.property-required,
-.request-body-required {
-  color: var(--scalar-color-3) !important;
-  background: transparent !important;
-  border: 0 !important;
-  font-weight: 500;
+li.property .property-description,
+li.property .property-description * {
+  color: var(--scalar-color-2);
+  font-size: 14px;
 }
 
-.property-required {
-  margin-left: 10px;
+/* A small "optional" tag on fields without a required marker */
+li.property:not(:has(> .property-heading > .property-required)) > .property-heading > .property-name::after {
+  content: "optional";
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font: 500 11px var(--scalar-font);
+  color: var(--scalar-color-3);
+  background: var(--scalar-background-3);
 }
 
-.property-required::before,
-.request-body-required::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: var(--scalar-color-accent);
-  vertical-align: middle;
+/* Constraints, patterns and examples: hidden until the row is hovered or focused */
+li.property > .property-heading > .property-detail:not(:has(.property-type-signature)),
+li.property > .property-heading > .property-example,
+li.property > .property-heading > .property-pattern {
+  display: none;
+}
+
+li.property:hover > .property-heading > .property-detail,
+li.property:focus-within > .property-heading > .property-detail,
+li.property:hover > .property-heading > .property-example,
+li.property:focus-within > .property-heading > .property-example,
+li.property:hover > .property-heading > .property-pattern,
+li.property:focus-within > .property-heading > .property-pattern {
+  display: flex;
 }
