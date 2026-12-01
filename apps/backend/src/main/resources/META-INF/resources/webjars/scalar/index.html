@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  WorkoutHub copy of Scalar's page template. It sits at the same classpath path as Scalar's
+  own template, and our classes come first on the classpath, so Scalar renders this one.
+  The only addition is the small "details" eye button script at the bottom.
+-->
+<html>
+  <head>
+    <title>__PAGE_TITLE__</title>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <script src="__JS_BUNDLE_URL__"></script>
+    <script>
+      Scalar.createApiReference('#app', __CONFIGURATION__)
+    </script>
+
+    <!-- Eye button: shows or hides field details (descriptions, limits, examples). Remembered per browser. -->
+    <script>
+      (() => {
+        const KEY = 'workouthub.showDetails';
+        const root = document.documentElement;
+        const eye = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+        const eyeOff = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.6 3.6M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></svg>';
+
+        let shown = false;
+        try { shown = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked: default hidden */ }
+
+        const paint = (button) => {
+          const state = shown ? 'on' : 'off';
+          if (button.dataset.state === state) return; // only touch the DOM when something changed
+          button.dataset.state = state;
+          button.innerHTML = shown ? eyeOff : eye;
+          button.title = shown ? 'Hide details' : 'Show details';
+          button.setAttribute('aria-pressed', String(shown));
+        };
+
+        const render = () => {
+          root.classList.toggle('wh-show-details', shown);
+          document.querySelectorAll('.wh-eye').forEach(paint);
+        };
+
+        const addButtons = () => {
+          const headers = document.querySelectorAll('.request-body-header:not(:has(.wh-eye))');
+          if (headers.length === 0) return; // nothing new: never re-render, or the observer would loop
+          headers.forEach((header) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'wh-eye';
+            button.addEventListener('click', () => {
+              shown = !shown;
+              try { localStorage.setItem(KEY, shown ? '1' : '0'); } catch (e) { /* ignore */ }
+              render();
+            });
+            header.appendChild(button);
+            paint(button);
+          });
+          root.classList.toggle('wh-show-details', shown);
+        };
+
+        new MutationObserver(addButtons).observe(document.getElementById('app'), { childList: true, subtree: true });
+        addButtons();
+      })();
+    </script>
+  </body>
+</html>
